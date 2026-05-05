@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiesta Mágica - Eventos Infantiles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fiesta-purple': '#7B2FFF',
+                        'fiesta-pink': '#FF2D87',
+                        'fiesta-yellow': '#FFD700',
+                        'fiesta-orange': '#FF6B35',
+                        'fiesta-blue': '#00C9FF',
+                        'fiesta-green': '#00E676',
+                        'fiesta-red': '#FF1744',
+                    },
+                    fontFamily: {
+                        'display': ['Fredoka One', 'cursive'],
+                        'body': ['Nunito', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="/estilos/style.css">
+</head>
+
+<body class="font-body bg-white overflow-x-hidden">
+
+    <!-- Floating Balloons Background -->
+    <div id="balloons-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <div class="flex items-center gap-2">
+                    <span class="text-3xl md:text-4xl bounce-icon">🎈</span>
+                    <h1 class="font-display text-xl md:text-2xl text-white drop-shadow-lg">TIKTITITOS</h1>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-1">
+                    <a href="#inicio"
+                        class="nav-link text-white hover:bg-white/20 px-4 py-2 rounded-full transition-all duration-300 font-bold text-sm">Inicio</a>
+                    <a href="#servicios"
+                        class="nav-link text-white hover:bg-white/20 px-4 py-2 rounded-full transition-all duration-300 font-bold text-sm">Servicios</a>
+                    <a href="#galeria"
+                        class="nav-link text-white hover:bg-white/20 px-4 py-2 rounded-full transition-all duration-300 font-bold text-sm">Galería</a>
+                    <a href="#testimonios"
+                        class="nav-link text-white hover:bg-white/20 px-4 py-2 rounded-full transition-all duration-300 font-bold text-sm">Testimonios</a>
+                    <a href="#contacto"
+                        class="nav-link bg-fiesta-yellow text-fiesta-purple hover:bg-yellow-300 px-5 py-2 rounded-full transition-all duration-300 font-extrabold text-sm shadow-lg hover:shadow-xl hover:scale-105">¡Contáctanos!</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn"
+                    class="md:hidden text-white p-2 rounded-lg hover:bg-white/20 transition-all">
+                    <i data-lucide="menu" class="w-7 h-7"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-fiesta-purple/95 backdrop-blur-lg border-t border-white/20">
+            <div class="px-4 py-4 space-y-2">
+                <a href="#inicio"
+                    class="mobile-link block text-white hover:bg-white/20 px-4 py-3 rounded-xl transition-all font-bold">🏠
+                    Inicio</a>
+                <a href="#servicios"
+                    class="mobile-link block text-white hover:bg-white/20 px-4 py-3 rounded-xl transition-all font-bold">🎉
+                    Servicios</a>
+                <a href="#galeria"
+                    class="mobile-link block text-white hover:bg-white/20 px-4 py-3 rounded-xl transition-all font-bold">📸
+                    Galería</a>
+                <a href="#testimonios"
+                    class="mobile-link block text-white hover:bg-white/20 px-4 py-3 rounded-xl transition-all font-bold">⭐
+                    Testimonios</a>
+                <a href="#contacto"
+                    class="mobile-link block bg-fiesta-yellow text-fiesta-purple px-4 py-3 rounded-xl transition-all font-extrabold text-center shadow-lg">¡Contáctanos!</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative min-h-screen flex items-center justify-center overflow-hidden hero-gradient">
+        <!-- Animated shapes -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+            <div class="floating-shape shape-3"></div>
+            <div class="floating-shape shape-4"></div>
+            <div class="floating-shape shape-5"></div>
+            <div class="floating-shape shape-6"></div>
+            <div class="floating-shape shape-7"></div>
+            <div class="floating-shape shape-8"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+            <div class="mb-4 md:mb-6">
+                <span class="inline-block animate-bounce-slow text-6xl md:text-8xl">🎪</span>
+            </div>
+            <h2 class="font-display text-5xl sm:text-6xl md:text-8xl text-white mb-4 md:mb-6 drop-shadow-lg hero-title">
+                ¡Fiestas <span class="text-fiesta-yellow rainbow-underline">Mágicas</span> para Niños!
+            </h2>
+            <p class="text-white/90 text-lg md:text-2xl mb-6 md:mb-10 max-w-3xl mx-auto font-semibold hero-subtitle">
+                Hacemos realidad la fiesta de tus sueños 🌟 Brincolines, inflables, audio, video y mucha diversión
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center hero-buttons">
+                <a href="#servicios"
+                    class="group bg-fiesta-yellow text-fiesta-purple px-8 py-4 rounded-full font-extrabold text-lg md:text-xl shadow-2xl hover:shadow-yellow-400/50 transition-all duration-300 hover:scale-110 flex items-center gap-2">
+                    ¡Quiero mi Fiesta!
+                    <span class="group-hover:translate-x-1 transition-transform">🎉</span>
+                </a>
+                <a href="#galeria"
+                    class="group bg-white/20 backdrop-blur-sm text-white border-2 border-white px-8 py-4 rounded-full font-extrabold text-lg md:text-xl shadow-xl hover:bg-white/30 transition-all duration-300 hover:scale-110 flex items-center gap-2">
+                    Ver Galería
+                    <span class="group-hover:translate-x-1 transition-transform">📸</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Wave Divider -->
+        <div class="absolute bottom-0 left-0 right-0">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,64C960,75,1056,85,1152,80C1248,75,1344,53,1392,42.7L1440,32L1440,120L0,120Z"
+                    fill="white" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- Stats Counter -->
+    <section class="relative z-10 -mt-1 bg-white py-10 md:py-16">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+                <div
+                    class="stat-card text-center p-4 md:p-6 rounded-2xl bg-gradient-to-br from-fiesta-purple/10 to-fiesta-pink/10 border-2 border-fiesta-purple/20 hover:border-fiesta-purple/50 transition-all duration-300 hover:scale-105 hover:shadow-lg">
+                    <div class="text-3xl md:text-5xl mb-2">🎈</div>
+                    <div class="font-display text-3xl md:text-4xl text-fiesta-purple counter" data-target="2500">0</div>
+                    <div class="text-gray-600 font-bold text-sm md:text-base mt-1">Fiestas Realizadas</div>
+                </div>
+                <div
+                    class="stat-card text-center p-4 md:p-6 rounded-2xl bg-gradient-to-br from-fiesta-yellow/10 to-fiesta-orange/10 border-2 border-fiesta-yellow/30 hover:border-fiesta-orange/50 transition-all duration-300 hover:scale-105 hover:shadow-lg">
+                    <div class="text-3xl md:text-5xl mb-2">😄</div>
+                    <div class="font-display text-3xl md:text-4xl text-fiesta-orange counter" data-target="50000">0
+                    </div>
+                    <div class="text-gray-600 font-bold text-sm md:text-base mt-1">Niños Felices</div>
+                </div>
+                <div
+                    class="stat-card text-center p-4 md:p-6 rounded-2xl bg-gradient-to-br from-fiesta-blue/10 to-fiesta-green/10 border-2 border-fiesta-blue/20 hover:border-fiesta-blue/50 transition-all duration-300 hover:scale-105 hover:shadow-lg">
+                    <div class="text-3xl md:text-5xl mb-2">🎪</div>
+                    <div class="font-display text-3xl md:text-4xl text-fiesta-blue counter" data-target="150">0</div>
+                    <div class="text-gray-600 font-bold text-sm md:text-base mt-1">Equipos Disponibles</div>
+                </div>
+                <div
+                    class="stat-card text-center p-4 md:p-6 rounded-2xl bg-gradient-to-br from-fiesta-green/10 to-fiesta-blue/10 border-2 border-fiesta-green/20 hover:border-fiesta-green/50 transition-all duration-300 hover:scale-105 hover:shadow-lg">
+                    <div class="text-3xl md:text-5xl mb-2">⭐</div>
+                    <div class="font-display text-3xl md:text-4xl text-fiesta-green">100%</div>
+                    <div class="text-gray-600 font-bold text-sm md:text-base mt-1">Satisfacción</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicios"
+        class="py-16 md:py-24 bg-gradient-to-b from-white to-fiesta-purple/5 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12 md:mb-16">
+                <span class="inline-block text-5xl md:text-6xl mb-4 animate-bounce-slow">🎉</span>
+                <h3 class="font-display text-4xl md:text-6xl text-fiesta-purple mb-4">Nuestros Servicios</h3>
+                <p class="text-gray-600 text-lg md:text-xl max-w-2xl mx-auto font-semibold">¡Todo lo que necesitas para
+                    la fiesta perfecta! Selecciona y arma tu fiesta ideal</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <!-- Service Card 1 -->
+                <div class="service-card group bg-white rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden border-2 border-transparent hover:border-fiesta-pink/30 cursor-pointer"
+                    onclick="toggleService(this, 'Brincolines')">
+                    <div
+                        class="h-48 md:h-56 bg-gradient-to-br from-fiesta-pink to-fiesta-purple flex items-center justify-center relative overflow-hidden">
+                        <span
+                            class="text-7xl md:text-8xl group-hover:scale-125 transition-transform duration-500">🏰</span>
+                        <div
+                            class="absolute top-3 right-3 bg-white/20 backdrop-blur-sm rounded-full px-3 py-1 text-white font-bold text-sm">
+                            ¡Popular!
+                        </div>
+                    </div>
+                    <div class="p-5 md:p-6">
+                        <h4 class="font-display text-xl md:text-2xl text-fiesta-purple mb-2">Brincolines</h4>
+                        <p class="text-gray-600 font-semibold text-sm md:text-base mb-4">Castillos inflables de todos
+                            los tamaños y temas. ¡La diversión está garantizada!</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-fiesta-pink font-extrabold text-lg">Desde $800 MXN</span>
+                            <span
+                                class="service-check w-8 h-8 rounded-full bg-fiesta-pink/10 flex items-center justify-center group-hover:bg-fiesta-pink group-hover:text-white transition-all duration-300 text-fiesta-pink">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="service-card group bg-white rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden border-2 border-transparent hover:border-fiesta-blue/30 cursor-pointer"
+                    onclick="toggleService(this, 'Juegos Inflables')">
+                    <div
+                        class="h-48 md:h-56 bg-gradient-to-br from-fiesta-blue to-fiesta-green flex items-center justify-center relative overflow-hidden">
+                        <span
+                            class="text-7xl md:text-8xl group-hover:scale-125 transition-transform duration-500">🦖</span>
+                    </div>
+                    <div class="p-5 md:p-6">
+                        <h4 class="font-display text-xl md:text-2xl text-fiesta-purple mb-2">Juegos Inflables</h4>
+                        <p class="text-gray-600 font-semibold text-sm md:text-base mb-4">Toboganes gigantes, obstáculos,
+                            acuatiques y mucho más. ¡Aventura sin fin!</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-fiesta-blue font-extrabold text-lg">Desde $1,200 MXN</span>
+                            <span
+                                class="service-check w-8 h-8 rounded-full bg-fiesta-blue/10 flex items-center justify-center group-hover:bg-fiesta-blue group-hover:text-white transition-all duration-300 text-fiesta-blue">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="service-card group bg-white rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden border-2 border-transparent hover:border-fiesta-orange/30 cursor-pointer"
+                    onclick="toggleService(this, 'Audio')">
+                    <div
+                        class="h-48 md:h-56 bg-gradient-to-br from-fiesta-orange to-fiesta-yellow flex items-center justify-center relative overflow-hidden">
+                        <span
+                            class="text-7xl md:text-8xl group-hover:scale-125 transition-transform duration-500">🔊</span>
+                    </div>
+                    <div class="p-5 md:p-6">
+                        <h4 class="font-display text-xl md:text-2xl text-fiesta-purple mb-2">Equipo de Audio</h4>
+                        <p class="text-gray-600 font-semibold text-sm md:text-base mb-4">Bocinas profesionales,
+                            micrófonos, mezcladoras y DJ. ¡Que suene la fiesta!</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-fiesta-orange font-extrabold text-lg">Desde $600 MXN</span>
+                            <span
+                                class="service-check w-8 h-8 rounded-full bg-fiesta-orange/10 flex items-center justify-center group-hover:bg-fiesta-orange group-hover:text-white transition-all duration-300 text-fiesta-orange">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="service-card group bg-white rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden border-2 border-transparent hover:border-fiesta-purple/30 cursor-pointer"
+                    onclick="toggleService(this, 'Video')">
+                    <div
+                        class="h-48 md:h-56 bg-gradient-to-br from-fiesta-purple to-fiesta-pink flex items-center justify-center relative overflow-hidden">
+                        <span
+                            class="text-7xl md:text-8xl group-hover:scale-125 transition-transform duration-500">🎬</span>
+                    </div>
+                    <div class="p-5 md:p-6">
+                        <h4 class="font-display text-xl md:text-2xl text-fiesta-purple mb-2">Video y Proyección</h4>
+                        <p class="text-gray-600 font-semibold text-sm md:text-base mb-4">Proyectores, pantallas
+                            gigantes, videograbación y transmisión en vivo.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-fiesta-purple font-extrabold text-lg">Desde $900 MXN</span>
+                            <span
+                                class="service-check w-8 h-8 rounded-full bg-fiesta-purple/10 flex items-center justify-center group-hover:bg-fiesta-purple group-hover:text-white transition-all duration-300 text-fiesta-purple">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="service-card group bg-white rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden border-2 border-transparent hover:border-fiesta-green/30 cursor-pointer"
+                    onclick="toggleService(this, 'Decoración')">
+                    <div
+                        class="h-48 md:h-56 bg-gradient-to-br from-fiesta-green to-fiesta-blue flex items-center justify-center relative overflow-hidden">
+                        <span
+                            class="text-7xl md:text-8xl group-hover:scale-125 transition-transform duration-500">🎨</span>
+                    </div>
+                    <div class="p-5 md:p-6">
+                        <h4 class="font-display text-xl md:text-2xl text-fiesta-purple mb-2">Decoración Temática</h4>
+                        <p class="text-gray-600 font-semibold text-sm md:text-base mb-4">Decoramos con el tema que más
+                            te guste: superheroes, princesas, dinosaurios y más.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-fiesta-green font-extrabold text-lg">Desde $1,500 MXN</span>
+                            <span
+                                class="service-check w-8 h-8 rounded-full bg-fiesta-green/10 flex items-center justify-center group-hover:bg-fiesta-green group-hover:text-white transition-all duration-300 text-fiesta-green">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div class="service-card group bg-white rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden border-2 border-transparent hover:border-fiesta-red/30 cursor-pointer"
+                    onclick="toggleService(this, 'Animación')">
+                    <div
+                        class="h-48 md:h-56 bg-gradient-to-br from-fiesta-red to-fiesta-orange flex items-center justify-center relative overflow-hidden">
+                        <span
+                            class="text-7xl md:text-8xl group-hover:scale-125 transition-transform duration-500">🤡</span>
+                    </div>
+                    <div class="p-5 md:p-6">
+                        <h4 class="font-display text-xl md:text-2xl text-fiesta-purple mb-2">Animación y Shows</h4>
+                        <p class="text-gray-600 font-semibold text-sm md:text-base mb-4">Payasos, magos, personajes,
+                            juegos y actividades. ¡Risas aseguradas!</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-fiesta-red font-extrabold text-lg">Desde $1,000 MXN</span>
+                            <span
+                                class="service-check w-8 h-8 rounded-full bg-fiesta-red/10 flex items-center justify-center group-hover:bg-fiesta-red group-hover:text-white transition-all duration-300 text-fiesta-red">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Party Builder -->
+            <div id="party-builder"
+                class="mt-12 md:mt-16 bg-white rounded-3xl shadow-2xl p-6 md:p-8 border-2 border-fiesta-purple/20 hidden">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="text-3xl">🛒</span>
+                    <h4 class="font-display text-2xl md:text-3xl text-fiesta-purple">Tu Fiesta Ideal</h4>
+                </div>
+                <div id="selected-services" class="flex flex-wrap gap-3 mb-4"></div>
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <p class="text-gray-500 font-semibold text-sm md:text-base">Haz clic en los servicios que deseas
+                        agregar a tu fiesta</p>
+                    <a href="#contacto"
+                        class="bg-fiesta-pink text-white px-6 py-3 rounded-full font-extrabold shadow-lg hover:bg-fiesta-purple transition-all duration-300 hover:scale-105 flex items-center gap-2">
+                        Cotizar Fiesta <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="galeria"
+        class="py-16 md:py-24 bg-gradient-to-b from-fiesta-purple/5 to-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12 md:mb-16">
+                <span class="inline-block text-5xl md:text-6xl mb-4 animate-bounce-slow">📸</span>
+                <h3 class="font-display text-4xl md:text-6xl text-fiesta-purple mb-4">Nuestras Fiestas</h3>
+                <p class="text-gray-600 text-lg md:text-xl max-w-2xl mx-auto font-semibold">Mira la magia que creamos en
+                    cada evento. ¡Cada fiesta es única!</p>
+            </div>
+
+            <!-- Gallery Filter -->
+            <div class="flex flex-wrap justify-center gap-2 md:gap-3 mb-8 md:mb-12">
+                <button
+                    class="gallery-filter active bg-fiesta-purple text-white px-4 md:px-6 py-2 md:py-3 rounded-full font-bold text-sm md:text-base transition-all duration-300 hover:scale-105"
+                    data-filter="all">🌟 Todos</button>
+                <button
+                    class="gallery-filter bg-white text-fiesta-purple border-2 border-fiesta-purple/20 px-4 md:px-6 py-2 md:py-3 rounded-full font-bold text-sm md:text-base transition-all duration-300 hover:scale-105 hover:bg-fiesta-purple hover:text-white"
+                    data-filter="brincolines">🏰 Brincolines</button>
+                <button
+                    class="gallery-filter bg-white text-fiesta-purple border-2 border-fiesta-purple/20 px-4 md:px-6 py-2 md:py-3 rounded-full font-bold text-sm md:text-base transition-all duration-300 hover:scale-105 hover:bg-fiesta-purple hover:text-white"
+                    data-filter="inflables">🦖 Inflables</button>
+                <button
+                    class="gallery-filter bg-white text-fiesta-purple border-2 border-fiesta-purple/20 px-4 md:px-6 py-2 md:py-3 rounded-full font-bold text-sm md:text-base transition-all duration-300 hover:scale-105 hover:bg-fiesta-purple hover:text-white"
+                    data-filter="decoracion">🎨 Decoración</button>
+                <button
+                    class="gallery-filter bg-white text-fiesta-purple border-2 border-fiesta-purple/20 px-4 md:px-6 py-2 md:py-3 rounded-full font-bold text-sm md:text-base transition-all duration-300 hover:scale-105 hover:bg-fiesta-purple hover:text-white"
+                    data-filter="shows">🎭 Shows</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5">
+                <div class="gallery-item rounded-2xl md:rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-[1.03] cursor-pointer group"
+                    data-category="brincolines" onclick="openLightbox(this)">
+                    <div class="relative">
+                        <img src="http://static.photos/education/640x360/10" alt="Fiesta con brincolín"
+                            class="w-full h-40 md:h-56 object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-fiesta-purple/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3 md:p-4">
+                            <span class="text-white font-bold text-sm md:text-base">🏰 Castillo Mágico</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-2xl md:rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-[1.03] cursor-pointer group"
+                    data-category="inflables" onclick="openLightbox(this)">
+                    <div class="relative">
+                        <img src="http://static.photos/travel/640x360/22" alt="Juegos inflables"
+                            class="w-full h-40 md:h-56 object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-fiesta-blue/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3 md:p-4">
+                            <span class="text-white font-bold text-sm md:text-base">🦖 Aventura Dino</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-2xl md:rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-[1.03] cursor-pointer group"
+                    data-category="decoracion" onclick="openLightbox(this)">
+                    <div class="relative">
+                        <img src="http://static.photos/holiday/640x360/35" alt="Decoración temática"
+                            class="w-full h-40 md:h-56 object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-fiesta-green/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3 md:p-4">
+                            <span class="text-white font-bold text-sm md:text-base">🎨 Fiesta Unicornio</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-2xl md:rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-[1.03] cursor-pointer group"
+                    data-category="shows" onclick="openLightbox(this)">
+                    <div class="relative">
+                        <img src="http://static.photos/event/640x360/44" alt="Show de magia"
+                            class="w-full h-40 md:h-56 object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-fiesta-pink/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3 md:p-4">
+                            <span class="text-white font-bold text-sm md:text-base">🎭 Show de Magia</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-2xl md:rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-[1.03] cursor-pointer group"
+                    data-category="brincolines" onclick="openLightbox(this)">
+                    <div class="relative">
+                        <img src="http://static.photos/nature/640x360/55" alt="Brincolín princesa"
+                            class="w-full h-40 md:h-56 object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-fiesta-pink/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3 md:p-4">
+                            <span class="text-white font-bold text-sm md:text-base">🏰 Castillo Princesa</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-2xl md:rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-[1.03] cursor-pointer group"
+                    data-category="inflables" onclick="openLightbox(this)">
+                    <div class="relative">
+                        <img src="http://static.photos/season/640x360/66" alt="Inflable acuático"
+                            class="w-full h-40 md:h-56 object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-fiesta-blue/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3 md:p-4">
+                            <span class="text-white font-bold text-sm md:text-base">🦖 Inflable Acuático</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-2xl md:rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-[1.03] cursor-pointer group"
+                    data-category="decoracion" onclick="openLightbox(this)">
+                    <div class="relative">
+                        <img src="http://static.photos/restaurant/640x360/77" alt="Decoración superhero"
+                            class="w-full h-40 md:h-56 object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-fiesta-orange/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3 md:p-4">
+                            <span class="text-white font-bold text-sm md:text-base">🎨 Súper Héroes</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-2xl md:rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-[1.03] cursor-pointer group"
+                    data-category="shows" onclick="openLightbox(this)">
+                    <div class="relative">
+                        <img src="http://static.photos/people/640x360/88" alt="Payasos y animación"
+                            class="w-full h-40 md:h-56 object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-fiesta-yellow/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3 md:p-4">
+                            <span class="text-white font-bold text-sm md:text-base">🎭 Payasos Divertidos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 bg-black/90 z-50 hidden items-center justify-center p-4"
+        onclick="closeLightbox(event)">
+        <button class="absolute top-4 right-4 text-white text-4xl hover:text-fiesta-yellow transition-colors z-50"
+            onclick="closeLightbox(event)">
+            <i data-lucide="x" class="w-10 h-10"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[85vh] rounded-2xl shadow-2xl object-contain">
+    </div>
+
+    <!-- Testimonials Section -->
+    <section id="testimonios"
+        class="py-16 md:py-24 bg-gradient-to-b from-white to-fiesta-yellow/10 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12 md:mb-16">
+                <span class="inline-block text-5xl md:text-6xl mb-4 animate-bounce-slow">⭐</span>
+                <h3 class="font-display text-4xl md:text-6xl text-fiesta-purple mb-4">Lo que Dicen los Papás</h3>
+                <p class="text-gray-600 text-lg md:text-xl max-w-2xl mx-auto font-semibold">Familias felices que
+                    confiaron en nosotros para sus celebraciones</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                <div
+                    class="bg-white rounded-3xl p-6 md:p-8 shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border-2 border-fiesta-yellow/20">
+                    <div class="flex items-center gap-1 mb-4">
+                        <span class="text-fiesta-yellow text-xl">⭐⭐⭐⭐⭐</span>
+                    </div>
+                    <p class="text-gray-600 font-semibold mb-6 text-sm md:text-base">"¡La mejor fiesta de cumpleaños! Mi
+                        hija no dejaba de reír. El brincolín de princesas estaba perfecto y los animadores super
+                        profesionales. ¡100% recomendado!"</p>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-12 h-12 rounded-full bg-gradient-to-br from-fiesta-pink to-fiesta-purple flex items-center justify-center text-white font-bold text-lg">
+                            M</div>
+                        <div>
+                            <div class="font-extrabold text-fiesta-purple">María García</div>
+                            <div class="text-gray-400 text-sm font-semibold">Fiesta de Princesas</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-3xl p-6 md:p-8 shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border-2 border-fiesta-blue/20">
+                    <div class="flex items-center gap-1 mb-4">
+                        <span class="text-fiesta-yellow text-xl">⭐⭐⭐⭐⭐</span>
+                    </div>
+                    <p class="text-gray-600 font-semibold mb-6 text-sm md:text-base">"Alquilamos el inflable de
+                        dinosaurios y el equipo de audio. ¡Increíble! Los niños se divirtieron como nunca. El equipo de
+                        sonido de primera calidad."</p>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-12 h-12 rounded-full bg-gradient-to-br from-fiesta-blue to-fiesta-green flex items-center justify-center text-white font-bold text-lg">
+                            C</div>
+                        <div>
+                            <div class="font-extrabold text-fiesta-purple">Carlos López</div>
+                            <div class="text-gray-400 text-sm font-semibold">Fiesta de Dinosaurios</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-3xl p-6 md:p-8 shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border-2 border-fiesta-orange/20">
+                    <div class="flex items-center gap-1 mb-4">
+                        <span class="text-fiesta-yellow text-xl">⭐⭐⭐⭐⭐</span>
+                    </div>
+                    <p class="text-gray-600 font-semibold mb-6 text-sm md:text-base">"La decoración temática de
+                        superhéroes dejó a todos con la boca abierta. La proyección de películas fue el cierre perfecto.
+                        ¡Volveremos a contratar!"</p>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-12 h-12 rounded-full bg-gradient-to-br from-fiesta-orange to-fiesta-red flex items-center justify-center text-white font-bold text-lg">
+                            A</div>
+                        <div>
+                            <div class="font-extrabold text-fiesta-purple">Ana Rodríguez</div>
+                            <div class="text-gray-400 text-sm font-semibold">Fiesta de Súper Héroes</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto"
+        class="py-16 md:py-24 bg-gradient-to-b from-fiesta-yellow/10 to-fiesta-purple/10 relative overflow-hidden">
+        <!-- Floating decorations -->
+        <div class="absolute top-10 left-10 text-6xl opacity-20 animate-bounce-slow">🎈</div>
+        <div class="absolute bottom-10 right-10 text-6xl opacity-20 animate-bounce-slow">🎪</div>
+        <div class="absolute top-1/2 left-5 text-4xl opacity-10 animate-bounce-slow">🎉</div>
+
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12 md:mb-16">
+                <span class="inline-block text-5xl md:text-6xl mb-4 animate-bounce-slow">📞</span>
+                <h3 class="font-display text-4xl md:text-6xl text-fiesta-purple mb-4">¡Contáctanos!</h3>
+                <p class="text-gray-600 text-lg md:text-xl max-w-2xl mx-auto font-semibold">Estamos listos para hacer
+                    realidad la fiesta de tus sueños. ¡Escríbenos!</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
+                <!-- Contact Info -->
+                <div class="space-y-6">
+                    <div
+                        class="bg-white rounded-3xl p-6 md:p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-gradient-to-br from-fiesta-purple to-fiesta-pink flex items-center justify-center text-white flex-shrink-0">
+                                <i data-lucide="phone" class="w-7 h-7"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-display text-lg text-fiesta-purple">Teléfono</h5>
+                                <p class="text-gray-600 font-bold text-lg">+52 (55) 1234-5678</p>
+                                <p class="text-gray-500 font-semibold text-sm">Lunes a Sábado: 9am - 7pm</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-3xl p-6 md:p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-gradient-to-br from-fiesta-green to-fiesta-blue flex items-center justify-center text-white flex-shrink-0">
+                                <i data-lucide="message-circle" class="w-7 h-7"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-display text-lg text-fiesta-purple">WhatsApp</h5>
+                                <p class="text-gray-600 font-bold text-lg">+52 (55) 8765-4321</p>
+                                <p class="text-gray-500 font-semibold text-sm">¡Escríbenos por WhatsApp!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-3xl p-6 md:p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-gradient-to-br from-fiesta-orange to-fiesta-yellow flex items-center justify-center text-white flex-shrink-0">
+                                <i data-lucide="mail" class="w-7 h-7"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-display text-lg text-fiesta-purple">Correo</h5>
+                                <p class="text-gray-600 font-bold text-lg">info@fiestamagica.com</p>
+                                <p class="text-gray-500 font-semibold text-sm">Te respondemos en menos de 24h</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-3xl p-6 md:p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-gradient-to-br from-fiesta-pink to-fiesta-red flex items-center justify-center text-white flex-shrink-0">
+                                <i data-lucide="map-pin" class="w-7 h-7"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-display text-lg text-fiesta-purple">Ubicación</h5>
+                                <p class="text-gray-600 font-bold">Av. de la Fiesta 123, Col. Alegría</p>
+                                <p class="text-gray-500 font-semibold text-sm">Ciudad de México, México</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 shadow-2xl">
+                    <form id="contact-form" class="space-y-4 md:space-y-5" onsubmit="handleSubmit(event)">
+                        <div>
+                            <label class="block font-bold text-fiesta-purple mb-1 text-sm md:text-base">👤 Tu
+                                Nombre</label>
+                            <input type="text" required
+                                class="w-full px-4 py-3 rounded-xl border-2 border-fiesta-purple/20 focus:border-fiesta-purple focus:ring-2 focus:ring-fiesta-purple/20 outline-none transition-all font-semibold text-gray-700"
+                                placeholder="¿Cómo te llamas?">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-fiesta-purple mb-1 text-sm md:text-base">📧 Tu
+                                Correo</label>
+                            <input type="email" required
+                                class="w-full px-4 py-3 rounded-xl border-2 border-fiesta-purple/20 focus:border-fiesta-purple focus:ring-2 focus:ring-fiesta-purple/20 outline-none transition-all font-semibold text-gray-700"
+                                placeholder="tucorreo@ejemplo.com">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-fiesta-purple mb-1 text-sm md:text-base">📱 Tu
+                                Teléfono</label>
+                            <input type="tel" required
+                                class="w-full px-4 py-3 rounded-xl border-2 border-fiesta-purple/20 focus:border-fiesta-purple focus:ring-2 focus:ring-fiesta-purple/20 outline-none transition-all font-semibold text-gray-700"
+                                placeholder="(55) 1234-5678">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-fiesta-purple mb-1 text-sm md:text-base">🎂 Fecha del
+                                Evento</label>
+                            <input type="date" required
+                                class="w-full px-4 py-3 rounded-xl border-2 border-fiesta-purple/20 focus:border-fiesta-purple focus:ring-2 focus:ring-fiesta-purple/20 outline-none transition-all font-semibold text-gray-700">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-fiesta-purple mb-1 text-sm md:text-base">🎉 Servicios que
+                                te Interesan</label>
+                            <select
+                                class="w-full px-4 py-3 rounded-xl border-2 border-fiesta-purple/20 focus:border-fiesta-purple focus:ring-2 focus:ring-fiesta-purple/20 outline-none transition-all font-semibold text-gray-700 bg-white">
+                                <option value="">Selecciona una opción...</option>
+                                <option>🏰 Brincolines</option>
+                                <option>🦖 Juegos Inflables</option>
+                                <option>🔊 Equipo de Audio</option>
+                                <option>🎬 Video y Proyección</option>
+                                <option>🎨 Decoración Temática</option>
+                                <option>🤡 Animación y Shows</option>
+                                <option>🌟 Paquete Completo</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-fiesta-purple mb-1 text-sm md:text-base">💬 Cuéntanos tu
+                                Idea</label>
+                            <textarea required rows="4"
+                                class="w-full px-4 py-3 rounded-xl border-2 border-fiesta-purple/20 focus:border-fiesta-purple focus:ring-2 focus:ring-fiesta-purple/20 outline-none transition-all font-semibold text-gray-700 resize-none"
+                                placeholder="¡Queremos saber qué fiesta imaginas!"></textarea>
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-gradient-to-r from-fiesta-purple to-fiesta-pink text-white px-8 py-4 rounded-xl font-extrabold text-lg shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2">
+                            ¡Enviar mi Solicitud! 🚀
+                        </button>
+                    </form>
+                    <div id="form-success" class="hidden text-center py-8">
+                        <span class="text-6xl mb-4 inline-block animate-bounce">🎊</span>
+                        <h4 class="font-display text-2xl md:text-3xl text-fiesta-purple mb-2">¡Mensaje Enviado!</h4>
+                        <p class="text-gray-600 font-semibold">Te contactaremos pronto para hacer realidad tu fiesta
+                            mágica ✨</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        class="bg-gradient-to-br from-fiesta-purple to-fiesta-pink text-white py-12 md:py-16 relative overflow-hidden">
+        <div class="absolute top-5 left-10 text-6xl opacity-10 animate-bounce-slow">🎈</div>
+        <div class="absolute bottom-5 right-10 text-6xl opacity-10 animate-bounce-slow">🎪</div>
+
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12 mb-8 md:mb-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-4xl">🎈</span>
+                        <h4 class="font-display text-2xl md:text-3xl">Fiesta Mágica</h4>
+                    </div>
+                    <p class="text-white/80 font-semibold mb-6 max-w-md text-sm md:text-base">Hacemos realidad las
+                        fiestas más divertidas y memorables para los pequeños. ¡Más de 10 años creando sonrisas!</p>
+                    <div class="flex gap-3">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/40 transition-all duration-300 hover:scale-110">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/40 transition-all duration-300 hover:scale-110">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/40 transition-all duration-300 hover:scale-110">
+                            <i data-lucide="youtube" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h5 class="font-display text-lg mb-4">Enlaces Rápidos</h5>
+                    <ul class="space-y-2">
+                        <li><a href="#inicio"
+                                class="text-white/80 hover:text-white transition-colors font-semibold text-sm md:text-base">🏠
+                                Inicio</a></li>
+                        <li><a href="#servicios"
+                                class="text-white/80 hover:text-white transition-colors font-semibold text-sm md:text-base">🎉
+                                Servicios</a></li>
+                        <li><a href="#galeria"
+                                class="text-white/80 hover:text-white transition-colors font-semibold text-sm md:text-base">📸
+                                Galería</a></li>
+                        <li><a href="#testimonios"
+                                class="text-white/80 hover:text-white transition-colors font-semibold text-sm md:text-base">⭐
+                                Testimonios</a></li>
+                        <li><a href="#contacto"
+                                class="text-white/80 hover:text-white transition-colors font-semibold text-sm md:text-base">📞
+                                Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="font-display text-lg mb-4">Horario de Atención</h5>
+                    <ul class="space-y-2">
+                        <li class="text-white/80 font-semibold text-sm md:text-base">📅 Lunes - Viernes: 9am - 7pm</li>
+                        <li class="text-white/80 font-semibold text-sm md:text-base">📅 Sábado: 9am - 5pm</li>
+                        <li class="text-white/80 font-semibold text-sm md:text-base">📅 Domingo: Solo eventos</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/20 pt-6 md:pt-8 text-center">
+                <p class="text-white/60 font-semibold text-sm md:text-base">© 2024 Fiesta Mágica. Todos los derechos
+                    reservados. Hecho con 💜 para los niños</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/525587654321" target="_blank"
+        class="fixed bottom-6 right-6 z-40 bg-green-500 text-white w-14 h-14 md:w-16 md:h-16 rounded-full shadow-2xl flex items-center justify-center hover:bg-green-600 transition-all duration-300 hover:scale-110 whatsapp-float">
+        <i data-lucide="message-circle" class="w-7 h-7 md:w-8 md:h-8"></i>
+    </a>
+
+    <!-- Scroll to Top -->
+    <button id="scroll-top"
+        class="fixed bottom-6 left-6 z-40 bg-fiesta-purple text-white w-12 h-12 rounded-full shadow-xl flex items-center justify-center hover:bg-fiesta-pink transition-all duration-300 hover:scale-110 opacity-0 translate-y-10"
+        onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i data-lucide="arrow-up" class="w-6 h-6"></i>
+    </button>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="/scripts/script.js"></script>
+</body>
+
+</html>
